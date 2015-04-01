@@ -26,6 +26,7 @@ A user creates a plugin that will only be used on his own project, this plugin w
 
 This plugin is of general use and its author wishes to make it available to any `doit` user.
 
+3. plugin extensible with other plugins
 
 ## plugin design
 
