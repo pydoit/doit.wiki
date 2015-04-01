@@ -20,13 +20,15 @@ Candidates for plugin support are:
 
 1. private plugin
 
-A user creates a plugin that will only be used on his own project, this plugin wont be distributed. The plugin code is located inside the user's project.
+   A user creates a plugin that will only be used on his own project, this plugin wont be distributed. The plugin code is located inside the user's project.
 
 2. public plugin
 
-This plugin is of general use and its author wishes to make it available to any `doit` user.
+   This plugin is of general use and its author wishes to make it available to any `doit` user.
 
 3. plugin extensible with other plugins
+
+   A doit-plugin may require optional dependencies and needs to reuse doit's plugin mechanism to load and activate it's own plugins.
 
 ## plugin design
 
