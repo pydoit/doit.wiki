@@ -1,6 +1,4 @@
-As explained in issue #73, even with the aid of TAB-completion of task names I find a bit annoying to type in those usually long strings, so I tried to [implement a strategy](https://github.com/lelit/doit/commit/a540533fcaa83d6c7560e2940c4cbc6ad6bfc731) I already used in a previous [Paver](https://pypi.python.org/pypi/Paver/)-based project, that allowed me to say `paver ddfm` as an alias for `paver do_that_for_me`.
-
-Since my approach did not meet Eduardo approval, I wrote and use the following simple `dt` (stands for *do that*...) Bash function that fulfills my needs without any change to the `doit` codebase. 
+What follows is simple Bash function I wrote and use, that allows me to use shorter aliases for the task names, without any change to the `doit` codebase. 
 
 It works by parsing the output of `doit list`: with a simple `sed` script it computes a regular expression that matches only the initial letter of a underscore-separated-list-of-words; if that matches one of the task names, it executes that task passing all the remaining arguments when the second argument (that is, the one right after the task name) is not either -h or --help: in such case it executes doit help original_task_name.
 
@@ -70,3 +68,5 @@ dc_execute  Execute an interactive command within a running container.
                             choices: api, apitests, appdata, [...edited out...]
   -e ARG, --execute=ARG     The command to execute, by default /bin/bash
 ```
+
+See also issue #73.
