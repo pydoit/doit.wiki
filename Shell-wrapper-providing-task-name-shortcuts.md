@@ -64,7 +64,7 @@ gacru, git_auto_commit_ref_updates
 	Automatically commit submodules ref changes.
 ...
 
-$ dt db -h
+$ dt de -h
 dc_execute  Execute an interactive command within a running container.
   -c ARG, --container=ARG   The name of the container, api by default
                             choices: api, apitests, appdata, [...edited out...]
