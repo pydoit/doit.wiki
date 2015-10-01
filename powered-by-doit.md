@@ -10,3 +10,4 @@
 | Project | description | code |
 |---------|-------------|------|
 | doithtml | HTML Status Reporter for doit | [:octocat:](https://github.com/JohannesBuchner/doithtml) |
+| dt | Bash function wrapper, allowing task name shortcuts | [wiki](https://github.com/pydoit/doit/wiki/Shell-wrapper-providing-task-name-shortcuts)
