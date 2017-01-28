@@ -69,4 +69,4 @@ dc_execute  Execute an interactive command within a running container.
   -e ARG, --execute=ARG     The command to execute, by default /bin/bash
 ```
 
-See also issue #73.
+See also issue https://github.com/pydoit/doit/issues73
