@@ -2,33 +2,7 @@
 
 Suppose you want to make use of `doit`, but you would also like for the users of your script to be able to start said script the conventional way instead of invoking `doit` which in turn will look for a `dodo.py` file in the current folder (unless an alternative file is given with the `-f` command line switch).
 
-Taking the `task_hello()` function from the [introduction](https://pydoit.org/tasks.html#intro) we can extend the `dodo.py` (or whatever you want to call the script now that it's standalone) as follows:
-
-```python
-#!/usr/bin/python3
-import sys
-from doit.cmd_base import ModuleTaskLoader
-from doit.doit_cmd import DoitMain
-
-def task_hello():
-    """hello"""
-
-    def python_hello(targets):
-        with open(targets[0], "a") as output:
-            output.write("Python says Hello World!!!\n")
-
-    return {
-        "actions": [python_hello],
-        "targets": ["hello.txt"],
-        }
-
-if __name__ == "__main__":
-    sys.exit(DoitMain(ModuleTaskLoader(sys.modules[__name__])).run(sys.argv[1:]))
-```
-
-This script can now be called by its own name rather than using `doit`.
-
-Additionally such a script allows us then to install the `doit` package on-the-fly such as:
+Taking the `task_hello()` function from the [introduction](https://pydoit.org/tasks.html#intro) and the instructions from [here](https://pydoit.org/cmd_run.html#using-the-api) we can extend the `dodo.py` (or whatever you want to call the script now that it's standalone) as follows in order for it to install the `doit` package on-the-fly:
 
 ```python
 #!/usr/bin/python3
@@ -73,9 +47,7 @@ def task_hello():
 
 if __name__ == "__main__":
     import_or_install("doit")
-    from doit.cmd_base import ModuleTaskLoader
-    from doit.doit_cmd import DoitMain
-    sys.exit(DoitMain(ModuleTaskLoader(sys.modules[__name__])).run(sys.argv[1:]))
+    doit.run(globals())
 ```
 
 ... which is pretty standalone. It doesn't require user-intervention to install dependencies nor does it require the invocation via `doit`.
