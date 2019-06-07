@@ -7,7 +7,6 @@ Taking the `task_hello()` function from the [introduction](https://pydoit.org/ta
 ```python
 #!/usr/bin/python3
 import sys
-import re
 from doit.cmd_base import ModuleTaskLoader
 from doit.doit_cmd import DoitMain
 
@@ -34,7 +33,6 @@ Additionally such a script allows us then to install the `doit` package on-the-f
 ```python
 #!/usr/bin/python3
 import sys
-import re
 
 def import_or_install(modname, pip_name=None):
     """Import or install a package and allow the PIP package name to be
